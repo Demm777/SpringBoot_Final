@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Lista de Ubicaciones (CRUD)</h1>
+
+                <div class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Codigo</th>
+                                <th>Nombre</th>
+                                <th>Encargado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="ubi : ${listaUbicaciones}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${ubi.codigo}">123456789</td>
+                                <td th:text="${ubi.nombre}">Nombre</td>
+                                <td th:text="${ubi.encargado != null ? ubi.encargado.nombres+' '+ubi.encargado.apellidos : 'Sin encargado'}">Encargado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a th:href="@{/ubicaciones}" class="btn-regresar">Volver al panel de gestion</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

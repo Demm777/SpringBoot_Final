@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Gestión de Ubicaciones (CRUD)</h1>
+
+                <div th:if="${mensaje}" 
+                     th:class="${#strings.contains(mensaje, 'Error') || #strings.contains(mensaje, '❌')} ? 'alerta-global alerta-error' : 'alerta-global alerta-exito'" 
+                     th:text="${mensaje}">
+                </div>
+
+                <form th:action="@{/ubicaciones}" th:object="${ubicacion}" method="POST" class="formulario-crud">
+                    <input type="hidden" th:field="*{idUbicacion}">
+
+                    <div class="grupo-campo">
+                        <label for="codigo">Codigo del ambiente:</label>
+                        <input type="text" id="codigo" th:field="*{codigo}" required maxlength="15" placeholder="Ej: 00-01"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="nombre">Nombre del ambiente / Ubicacion:</label>
+                        <input type="text" id="nombre" th:field="*{nombre}" required maxlength="50" placeholder="Ej: por alla"> 
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="encargado">Encargado:</label>
+                        <select name="encargado.idEncargado" id="encargado" required>
+                            <option value="" disabled
+                                th:selected="${ubicacion.encargado == null or ubicacion.encargado.idEncargado == null}">
+                                - Seleccione un encargado -
+                            </option>
+                            <option th:each="enc : ${listaEncargados}" 
+                                th:value="${enc.idEncargado}"
+                                th:selected="${ubicacion.encargado != null and ubicacion.encargado.idEncargado == enc.idEncargado}"
+                                th:text="${enc.documento + ' - ' + enc.nombres + ' ' + enc.apellidos}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div th:replace="~{components/botones :: botones}"></div>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

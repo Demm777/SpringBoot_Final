@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Lista de Equipos (CRUD)</h1>
+
+                <div class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Codigo</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Tipo</th>
+                                <th>Fecha de Compra</th>
+                                <th>Ubicacion</th>
+                                <th>Proveedor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="equipo : ${listaEquipos}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${equipo.codigo}">123456789</td>
+                                <td th:text="${equipo.marca}">Marca</td>
+                                <td th:text="${equipo.modelo}">Modelo</td>
+                                <td th:text="${equipo.tipo}">Tipo</td>
+                                <td th:text="${equipo.fechaCompra}">Fecha de compra</td>
+                                <td th:text="${equipo.ubicacion != null ? equipo.ubicacion.codigo+' '+equipo.ubicacion.nombre : 'Sin ubicacion'}">Ubicacion</td>
+                                <td th:text="${equipo.proveedor != null ? equipo.proveedor.nit+' '+equipo.proveedor.razonSocial : 'Sin proveedor'}">Proveedor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a th:href="@{/equipos}" class="btn-regresar">Volver al panel de gestion</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

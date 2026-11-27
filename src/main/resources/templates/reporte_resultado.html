@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1 th:text="${tituloReporte}">Resultado del Reporte</h1>
+
+                <!-- TABLA GENERAL DE EQUIPOS -->
+                <div th:if="${listaEquipos != null}" class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Código</th>
+                                <th>Marca / Modelo</th>
+                                <th>Tipo</th>
+                                <th>Ubicación</th>
+                                <th>Cuentadante</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="e : ${listaEquipos}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${e.codigo}">EQ-001</td>
+                                <td th:text="${(e.marca != null ? e.marca : '') + ' ' + (e.modelo != null ? e.modelo : '')}">Marca Modelo</td>
+                                <td th:text="${e.tipo}">Tipo</td>
+                                <td th:text="${e.ubicacion != null ? e.ubicacion.nombre : 'Sin Asignar'}">Ambiente</td>
+                                <td th:text="${e.ubicacion != null and e.ubicacion.encargado != null ? e.ubicacion.encargado.nombres + ' ' + e.ubicacion.encargado.apellidos : 'Sin Cuentadante'}">Cuentadante</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(listaEquipos)}">
+                                <td colspan="5" style="text-align: center;">No se encontraron equipos para esta consulta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- VISTA FICHA TÉCNICA (EQUIPO + LISTAR PARTES) -->
+                <div th:if="${equipoFicha != null}">
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                        <h3>Información del Equipo</h3>
+                        <p><strong>Código:</strong> <span th:text="${equipoFicha.codigo}"></span></p>
+                        <p><strong>Marca / Modelo:</strong> <span th:text="${equipoFicha.marca + ' ' + (equipoFicha.modelo != null ? equipoFicha.modelo : '')}"></span></p>
+                        <p><strong>Tipo:</strong> <span th:text="${equipoFicha.tipo}"></span></p>
+                        <p><strong>Ubicación:</strong> <span th:text="${equipoFicha.ubicacion != null ? equipoFicha.ubicacion.nombre : 'Sin Asignar'}"></span></p>
+                    </div>
+
+                    <h4>Partes y Componentes Registrados</h4>
+                    <table class="tabla-reporte" style="margin-bottom: 20px;">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Código Parte</th>
+                                <th>Nombre</th>
+                                <th>Marca</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="part : ${listaPartesFicha}">
+                                <td th:text="${part.codigo}">P-001</td>
+                                <td th:text="${part.nombre}">Procesador</td>
+                                <td th:text="${part.marca}">Intel</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(listaPartesFicha)}">
+                                <td colspan="3" style="text-align: center;">Sin partes o componentes registrados en este equipo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div style="margin-top: 20px; ">
+                    <a th:href="@{/reportes}" class="btn-regresar">Volver a Consultas</a>
+                    <button onclick="window.print()" class="btn-crud btn-crear">Imprimir Reporte</button>
+                </div>
+
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

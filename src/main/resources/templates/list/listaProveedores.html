@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Lista de Proveedores (CRUD)</h1>
+
+                <div class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Nit</th>
+                                <th>Razon Social</th>
+                                <th>Direccion</th>
+                                <th>Telefono</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="pro : ${listaProveedores}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${pro.nit}">001</td>
+                                <td th:text="${pro.razonSocial}">Razon social</td>
+                                <td th:text="${pro.direccion}">Direccion</td>
+                                <td th:text="${pro.telefono}">Telefono</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a th:href="@{/proveedores}" class="btn-regresar">Volver al panel de gestion</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>

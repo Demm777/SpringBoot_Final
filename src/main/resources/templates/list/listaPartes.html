@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{components/encabezado :: encabezado}"></head>
+<body>
+    <header th:replace="~{components/menu :: menu}"></header>
+
+    <section>
+        <div class="contenedor">
+            <article>
+                <h1>Lista de Partes (CRUD)</h1>
+
+                <div class="contenedor-reporte-tabla">
+                    <table class="tabla-reporte">
+                        <thead>
+                            <tr class="cabecera-tabla">
+                                <th>Codigo</th>
+                                <th>Nombre</th>
+                                <th>Marca</th>
+                                <th>Fecha de Compra</th>
+                                <th>Garantia</th>
+                                <th>Equipo</th>
+                                <th>Proveedor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="par : ${listaPartes}" class="fila-datos">
+                                <td class="columna-destacada" th:text="${par.codigo}">123456789</td>
+                                <td th:text="${par.nombre}">Nombre</td>
+                                <td th:text="${par.marca}">Marca</td>
+                                <td th:text="${par.fechaCompra}">Fecha de compra</td>
+                                <td th:text="${par.garantia}">Garantia</td>
+                                <td th:text="${par.equipo != null ? par.equipo.codigo+' '+par.equipo.marca : 'Sin equipo'}">equipo</td>
+                                <td th:text="${par.proveedor != null ? par.proveedor.nit+' '+par.proveedor.razonSocial : 'Sin proveedor'}">Proveedor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a th:href="@{/partes}" class="btn-regresar">Volver al panel de gestion</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer th:replace="~{components/pie :: pie}"></footer>
+</body>
+</html>
